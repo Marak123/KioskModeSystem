@@ -1,0 +1,74 @@
+# ---------------------------------------------------------------------------
+# Python
+# ---------------------------------------------------------------------------
+__pycache__/
+.pycache/
+*.py[cod]
+*$py.class
+*.so
+*.egg-info/
+dist/
+build/
+*.egg
+.pytest_cache/
+
+# Portable Python (bundled locally, not shipped in the repo)
+python/
+
+# Virtual environments
+venv/
+.venv/
+env/
+
+# ---------------------------------------------------------------------------
+# IDE / editor
+# ---------------------------------------------------------------------------
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.claude/
+
+# ---------------------------------------------------------------------------
+# Runtime data (generated automatically)
+# ---------------------------------------------------------------------------
+data/logs/
+data/monitoring/
+data/temp/
+data/config/security/
+data/status/*
+!data/status/example.status.json
+
+# Host-specific configs may contain sensitive data (passwords, IPs, etc.).
+# Only the default and example configs are committed.
+# Auto-generated host configs: data/config/<HOSTNAME>_config.json
+data/config/*
+!data/config/example_config.json
+!data/config/default_config.json
+
+# Monitoring server database / volume
+server/data/
+server/kiosk-data/*
+!server/kiosk-data/.gitkeep
+
+# ---------------------------------------------------------------------------
+# Binaries, drivers and portable browser (bundled locally, not shipped)
+# ---------------------------------------------------------------------------
+bin/*
+!bin/README.md
+
+# Optional local branding images for the setup script
+setup/assets/
+
+# ---------------------------------------------------------------------------
+# OS files
+# ---------------------------------------------------------------------------
+Thumbs.db
+.DS_Store
+desktop.ini
+
+# Temp and screenshots
+temp/
+Screenshots/
+Logs/

@@ -1,0 +1,57 @@
+{
+  "_comment": "Default configuration for KioskMode System. Override per-host in <HOSTNAME>_config.json",
+  "_comment_validation": "Report validation is defined in SupportedReports (reports.py). To override per-host, use 'report_validation_override' in monitors[].",
+  "monitors": [
+    {
+      "monitor_index": 0,
+      "app_type": "Firefox",
+      "report_name": "ExampleDashboard",
+      "refresh_interval_minutes": 15,
+      "use_selenium": true,
+      "private_mode": true
+    }
+  ],
+  "schedule": {
+    "restart_enabled": true,
+    "restart_hour": 2,
+    "restart_minute": 0,
+    "restart_days": null,
+    "restart_warning_seconds": 300,
+    "restart_countdown_seconds": 60
+  },
+  "network": {
+    "internet_check_enabled": true,
+    "internet_check_interval_seconds": 30,
+    "server_check_enabled": true,
+    "wifi_fallback_enabled": false,
+    "wifi_ssid": null,
+    "server_checks": []
+  },
+  "security": {
+    "admin_password_hash": "",
+    "max_login_attempts": 3,
+    "lockout_time_seconds": 300
+  },
+  "kiosk": {
+    "kill_explorer": true,
+    "block_system_keys": true,
+    "mouse_hold_duration_seconds": 3
+  },
+  "status": {
+    "status_dir": null,
+    "server_url": null,
+    "report_interval_seconds": 60,
+    "_comment": "server_url: monitoring server address, e.g. http://192.168.1.50:8080. null = do not send."
+  },
+  "monitoring": {
+    "enable_resource_monitoring": true,
+    "enable_process_monitoring": true,
+    "enable_screenshot_on_error": false,
+    "enable_health_check": true
+  },
+  "logging": {
+    "log_level": "INFO",
+    "enable_file_logging": true,
+    "enable_console_logging": true
+  }
+}

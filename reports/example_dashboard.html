@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<!--
+    example_dashboard.html - A generic, self-contained sample dashboard.
+
+    This page uses only fake, hard-coded demo data. It exists to show how a
+    "report" page looks in the kiosk and which markers the validator looks for:
+
+      - data-report-ready  : set once the page has rendered (success marker)
+      - .report-content     : the main content container (success marker)
+      - .report-status      : holds a status word the validator can read
+      - [data-last-update]   : an ISO timestamp used for the freshness check
+      - .no-data             : shown when there is nothing to display
+
+    Replace this with your own dashboard, or point a monitor straight at a URL
+    using "report_url" in the configuration.
+-->
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Example Dashboard</title>
+    <link rel="stylesheet" href="css/report.css">
+</head>
+<body>
+    <div class="dashboard report-content">
+        <header class="report-header">
+            <div>
+                <h1>Operations Overview</h1>
+                <div class="subtitle">Sample dashboard &mdash; demo data only</div>
+            </div>
+            <div class="clock" id="clock">--:--:--</div>
+        </header>
+
+        <section class="kpi-grid">
+            <div class="kpi-card">
+                <div class="label">Throughput</div>
+                <div class="value">1,284</div>
+                <div class="delta up">&#9650; 4.2% vs. yesterday</div>
+            </div>
+            <div class="kpi-card">
+                <div class="label">Open Tasks</div>
+                <div class="value">37</div>
+                <div class="delta down">&#9660; 8 since 08:00</div>
+            </div>
+            <div class="kpi-card">
+                <div class="label">On-Time Rate</div>
+                <div class="value">96%</div>
+                <div class="delta up">&#9650; 1.1%</div>
+            </div>
+            <div class="kpi-card">
+                <div class="label">Active Staff</div>
+                <div class="value">24</div>
+                <div class="delta">3 zones</div>
+            </div>
+        </section>
+
+        <section class="panels">
+            <div class="panel">
+                <h2>Hourly Volume</h2>
+                <div class="bars">
+                    <div class="bar"><div class="fill" style="height: 40%"></div><div class="cap">08</div></div>
+                    <div class="bar"><div class="fill" style="height: 62%"></div><div class="cap">09</div></div>
+                    <div class="bar"><div class="fill" style="height: 55%"></div><div class="cap">10</div></div>
+                    <div class="bar"><div class="fill" style="height: 78%"></div><div class="cap">11</div></div>
+                    <div class="bar"><div class="fill" style="height: 90%"></div><div class="cap">12</div></div>
+                    <div class="bar"><div class="fill" style="height: 71%"></div><div class="cap">13</div></div>
+                    <div class="bar"><div class="fill" style="height: 84%"></div><div class="cap">14</div></div>
+                </div>
+            </div>
+
+            <div class="panel">
+                <h2>Zone Status</h2>
+                <table>
+                    <thead>
+                        <tr><th>Zone</th><th>Load</th><th>Status</th></tr>
+                    </thead>
+                    <tbody>
+                        <tr><td>North</td><td>72%</td><td><span class="pill ok">OK</span></td></tr>
+                        <tr><td>South</td><td>88%</td><td><span class="pill warn">Busy</span></td></tr>
+                        <tr><td>East</td><td>41%</td><td><span class="pill ok">OK</span></td></tr>
+                        <tr><td>West</td><td>95%</td><td><span class="pill bad">Overloaded</span></td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- Shown by the validator's status_actions when there is no data -->
+        <div class="no-data">No data to display</div>
+
+        <footer class="report-footer">
+            <span class="report-status">OK</span>
+            <span>Last updated: <span data-last-update id="last-update">&mdash;</span></span>
+        </footer>
+    </div>
+
+    <script>
+        // Live clock + freshness timestamp. Marks the page "ready" for the validator.
+        function pad(n) { return String(n).padStart(2, "0"); }
+
+        function tick() {
+            const now = new Date();
+            const hhmmss = pad(now.getHours()) + ":" + pad(now.getMinutes()) + ":" + pad(now.getSeconds());
+            document.getElementById("clock").textContent = hhmmss;
+
+            // ISO-8601 local time (no timezone) for the data-freshness check
+            const iso = now.getFullYear() + "-" + pad(now.getMonth() + 1) + "-" + pad(now.getDate()) +
+                        "T" + hhmmss;
+            document.getElementById("last-update").textContent = iso;
+        }
+
+        tick();
+        setInterval(tick, 1000);
+
+        // Signal that the dashboard has rendered successfully
+        document.body.setAttribute("data-report-ready", "true");
+    </script>
+</body>
+</html>

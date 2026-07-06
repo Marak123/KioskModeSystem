@@ -1,0 +1,54 @@
+{% extends "base.html" %}
+
+{% block title %}Monitoring - KioskMode Monitor{% endblock %}
+
+{% block content %}
+<div class="main">
+    <div class="summary-bar" id="summaryBar">
+        <div class="summary-card">
+            <div class="summary-value" id="sumTotal" style="color:var(--accent)">-</div>
+            <div class="summary-label">Total hosts</div>
+        </div>
+        <div class="summary-card">
+            <div class="summary-value" id="sumOnline" style="color:var(--online)">-</div>
+            <div class="summary-label">Online</div>
+        </div>
+        <div class="summary-card">
+            <div class="summary-value" id="sumAvgCpu" style="color:var(--accent-cyan)">-</div>
+            <div class="summary-label">Average CPU</div>
+        </div>
+        <div class="summary-card">
+            <div class="summary-value" id="sumAvgRam" style="color:var(--accent-purple)">-</div>
+            <div class="summary-label">Average RAM</div>
+        </div>
+        <div class="summary-card">
+            <div class="summary-value" id="sumHighLoad" style="color:var(--offline)">-</div>
+            <div class="summary-label">High load</div>
+        </div>
+    </div>
+
+    <div class="table-wrap">
+        <table id="monitoringTable">
+            <thead>
+                <tr>
+                    <th class="sortable" data-sort="hostname">Host</th>
+                    <th class="sortable" data-sort="cpu" style="width:100px">CPU %</th>
+                    <th class="sortable" data-sort="ram" style="width:100px">RAM %</th>
+                    <th class="sortable" data-sort="disk" style="width:100px">Disk %</th>
+                    <th class="sortable" data-sort="status" style="width:100px">Status</th>
+                    <th class="sortable" data-sort="state" style="width:120px">State</th>
+                    <th class="sortable" data-sort="last_seen" style="width:160px">Last seen</th>
+                </tr>
+            </thead>
+            <tbody id="monitoringBody"></tbody>
+        </table>
+    </div>
+    <div class="empty-state" id="emptyMonitoring" style="display:none">
+        No monitoring data. Waiting for hosts...
+    </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script src="/static/js/monitoring.js"></script>
+{% endblock %}

@@ -1,0 +1,41 @@
+{% extends "base.html" %}
+
+{% block title %}Errors - KioskMode Monitor{% endblock %}
+
+{% block content %}
+<div class="main">
+    <div class="filters">
+        <span class="filter-label">Host:</span>
+        <select class="filter-select" id="filterHost">
+            <option value="">All</option>
+        </select>
+        <span class="filter-label">Severity:</span>
+        <select class="filter-select" id="filterSeverity">
+            <option value="">All</option>
+            <option value="critical">Critical</option>
+            <option value="error">Error</option>
+            <option value="warning">Warning</option>
+        </select>
+    </div>
+
+    <div class="table-wrap">
+        <table>
+            <thead>
+                <tr>
+                    <th style="width:160px">Time</th>
+                    <th style="width:130px">Host</th>
+                    <th style="width:110px">Source</th>
+                    <th style="width:80px">Severity</th>
+                    <th>Message</th>
+                </tr>
+            </thead>
+            <tbody id="errorsBody"></tbody>
+        </table>
+    </div>
+    <div class="empty-state" id="emptyErrors" style="display:none">No errors</div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script src="/static/js/errors.js"></script>
+{% endblock %}

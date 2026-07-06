@@ -1,0 +1,16 @@
+version: "3.8"
+
+services:
+  kiosk-status:
+    build: .
+    container_name: kiosk-status-server
+    ports:
+      - "8080:8080"
+    volumes:
+      - ./kiosk-data:/app/data
+    restart: unless-stopped
+    environment:
+      - DB_PATH=/app/data/status.db
+
+volumes:
+  kiosk-data:

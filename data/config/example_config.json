@@ -1,0 +1,48 @@
+{
+  "_comment": "Example host-specific configuration. Copy and rename to <HOSTNAME>_config.json",
+  "_hostname": "EXAMPLE-PC-01",
+
+  "monitors": [
+    {
+      "monitor_index": 0,
+      "app_type": "Firefox",
+      "report_name": "ExampleDashboard",
+      "refresh_interval_minutes": 15,
+      "use_selenium": true
+    },
+    {
+      "monitor_index": 1,
+      "app_type": "HikViewer",
+      "cameras": ["NVR1:3", "NVR2:20"],
+      "substream": "sub",
+      "layout": "2x1"
+    }
+  ],
+
+  "schedule": {
+    "restart_enabled": true,
+    "restart_hour": 2,
+    "restart_minute": 0
+  },
+
+  "network": {
+    "internet_check_enabled": true,
+    "wifi_fallback_enabled": true,
+    "wifi_ssid": "YourWiFiNetwork",
+    "server_checks": [
+      { "host": "192.168.1.50", "port": 8080, "name": "Monitoring Server" },
+      { "host": "192.168.1.201", "port": 80, "name": "NVR1" }
+    ]
+  },
+
+  "kiosk": {
+    "kill_explorer": true,
+    "block_system_keys": true,
+    "mouse_hold_duration_seconds": 3
+  },
+
+  "status": {
+    "status_dir": "//YOUR-SERVER/KioskStatus",
+    "server_url": "http://192.168.1.50:8080"
+  }
+}

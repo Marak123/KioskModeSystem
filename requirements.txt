@@ -1,0 +1,20 @@
+# KioskMode System - Dependencies
+# Python 3.9+
+
+# Browser automation
+selenium>=4.20.0
+
+# System monitoring
+psutil>=5.9.0
+
+# Keyboard hook management
+keyboard>=0.13.5
+
+# Mouse button detection
+pynput>=1.7.6
+
+# Windows API bindings
+pywin32>=306
+
+# WebDriver management
+webdriver-manager

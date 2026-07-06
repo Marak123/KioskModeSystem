@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<!--
+    not_found.html - Fallback page shown when a configured report cannot be found.
+
+    The kiosk falls back to this page instead of showing a blank screen when a
+    monitor references a report_name that does not exist. Validation is disabled
+    for this page in the report configuration.
+-->
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Report Not Found</title>
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        html, body { height: 100%; }
+        body {
+            background: radial-gradient(1000px 700px at 50% -10%, #2a1620 0%, #0b1120 60%);
+            color: #e6edf7;
+            font-family: "Segoe UI", system-ui, -apple-system, Arial, sans-serif;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            height: 100vh;
+            overflow: hidden;
+            text-align: center;
+        }
+        .box { max-width: 80vw; }
+        .icon { font-size: 12vw; line-height: 1; }
+        h1 { font-size: 4vw; margin-top: 2vh; }
+        p { font-size: 1.8vw; color: #93a4c3; margin-top: 1.5vh; }
+        code {
+            background: #16223b;
+            border: 1px solid #22304d;
+            border-radius: 6px;
+            padding: 0.2em 0.5em;
+            color: #cdd9ee;
+        }
+    </style>
+</head>
+<body>
+    <div class="box">
+        <div class="icon">&#9888;</div>
+        <h1>Report Not Found</h1>
+        <p>
+            The configured report could not be located.<br>
+            Check the <code>report_name</code> in this host's configuration file.
+        </p>
+    </div>
+</body>
+</html>

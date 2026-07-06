@@ -1,0 +1,3 @@
+"""
+KioskMode System - src package.
+"""

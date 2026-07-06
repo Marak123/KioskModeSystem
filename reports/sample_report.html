@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<!--
+    sample_report.html - A second generic sample page (demo data only).
+
+    Shows a simple list/status style report. Exposes the same validator markers
+    as example_dashboard.html (see that file for details).
+-->
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sample Report</title>
+    <link rel="stylesheet" href="css/report.css">
+</head>
+<body>
+    <div class="dashboard report-content">
+        <header class="report-header">
+            <div>
+                <h1>Daily Report</h1>
+                <div class="subtitle">Sample report &mdash; demo data only</div>
+            </div>
+            <div class="clock" id="clock">--:--:--</div>
+        </header>
+
+        <section class="panels" style="grid-template-columns: 1fr;">
+            <div class="panel">
+                <h2>Recent Items</h2>
+                <table>
+                    <thead>
+                        <tr><th>ID</th><th>Description</th><th>Owner</th><th>Progress</th><th>Status</th></tr>
+                    </thead>
+                    <tbody>
+                        <tr><td>#1024</td><td>Morning inbound check</td><td>Team A</td><td>100%</td><td><span class="pill ok">Done</span></td></tr>
+                        <tr><td>#1025</td><td>Inventory reconciliation</td><td>Team B</td><td>64%</td><td><span class="pill warn">In progress</span></td></tr>
+                        <tr><td>#1026</td><td>Outbound staging</td><td>Team A</td><td>30%</td><td><span class="pill warn">In progress</span></td></tr>
+                        <tr><td>#1027</td><td>Quality spot-check</td><td>Team C</td><td>0%</td><td><span class="pill bad">Blocked</span></td></tr>
+                        <tr><td>#1028</td><td>End-of-day summary</td><td>Team B</td><td>0%</td><td><span class="pill">Pending</span></td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <div class="no-data">No data to display</div>
+
+        <footer class="report-footer">
+            <span class="report-status">OK</span>
+            <span>Last updated: <span data-last-update id="last-update">&mdash;</span></span>
+        </footer>
+    </div>
+
+    <script>
+        function pad(n) { return String(n).padStart(2, "0"); }
+        function tick() {
+            const now = new Date();
+            const hhmmss = pad(now.getHours()) + ":" + pad(now.getMinutes()) + ":" + pad(now.getSeconds());
+            document.getElementById("clock").textContent = hhmmss;
+            const iso = now.getFullYear() + "-" + pad(now.getMonth() + 1) + "-" + pad(now.getDate()) + "T" + hhmmss;
+            document.getElementById("last-update").textContent = iso;
+        }
+        tick();
+        setInterval(tick, 1000);
+        document.body.setAttribute("data-report-ready", "true");
+    </script>
+</body>
+</html>

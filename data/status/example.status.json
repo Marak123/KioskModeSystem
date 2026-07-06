@@ -1,0 +1,70 @@
+{
+  "hostname": "<hostname>",
+  "timestamp": "2026-07-04T23:30:12.681648",
+  "uptime_seconds": 77223,
+  "uptime_human": "21h 27m",
+  "system_state": "running",
+  "kiosk_version": "1.0.0",
+  "applications": [
+    {
+      "app_type": "<app_type>",
+      "config": {
+        "monitor_index": 0,
+        "app_type": "<app_type>",
+        "report_name": "<report_name>",
+        "use_selenium": true,
+        "private_mode": true
+      },
+      "state": {
+        "is_running": true,
+        "hwnd": 66668,
+        "process_id": 10024,
+        "monitor_index": 0,
+        "health_status": "healthy",
+        "restart_count": 0,
+        "last_launch_time": "2026-07-04T02:03:04.337434",
+        "last_health_check": null,
+        "error_message": null,
+        "consecutive_failures": 0
+      }
+    }
+  ],
+  "network": {
+    "internet_connected": true,
+    "servers": {
+      "Monitoring Server": true
+    }
+  },
+  "scheduler": {
+    "running": true,
+    "restart_enabled": true,
+    "restart_time": "02:00",
+    "next_restart": "2026-07-05T02:00:00",
+    "restart_triggered_today": false,
+    "windows_update_pending": false
+  },
+  "kiosk_mode": true,
+  "monitors": [
+    {
+      "index": 0,
+      "name": "\\\\.\\DISPLAY1",
+      "resolution": "1280x720",
+      "primary": true
+    }
+  ],
+  "system_metrics": {
+    "cpu_percent": 60.3,
+    "memory_percent": 67.9,
+    "memory_used_mb": 5142,
+    "memory_total_mb": 7568,
+    "disk_c_percent": 74.4,
+    "disk_c_free_gb": 29.1
+  },
+  "recent_errors": [],
+  "reporter": {
+    "last_successful_write": "2026-07-04T23:29:12.638291",
+    "write_failures": 0,
+    "server_available": true,
+    "server_url": null
+  }
+}

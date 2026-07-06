@@ -1,0 +1,36 @@
+{% extends "base.html" %}
+
+{% block title %}Overview - KioskMode Monitor{% endblock %}
+
+{% block content %}
+<div class="stats-bar">
+    <div class="stat-item total">
+        <div class="stat-value" id="statTotal">-</div>
+        <div class="stat-label">Hosts</div>
+    </div>
+    <div class="stat-item online">
+        <div class="stat-value" id="statOnline">-</div>
+        <div class="stat-label">Online</div>
+    </div>
+    <div class="stat-item offline">
+        <div class="stat-value" id="statOffline">-</div>
+        <div class="stat-label">Offline</div>
+    </div>
+    <div class="stat-item errors">
+        <div class="stat-value" id="statErrors">-</div>
+        <div class="stat-label">Errors (24h)</div>
+    </div>
+</div>
+
+<div class="main">
+    <div class="hosts-grid" id="hostsGrid"></div>
+    <div class="empty-state" id="emptyHosts" style="display:none">
+        No hosts registered yet.<br>
+        Start KioskMode on your computers to see their statuses.
+    </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script src="/static/js/overview.js"></script>
+{% endblock %}

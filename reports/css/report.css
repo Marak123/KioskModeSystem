@@ -1,0 +1,222 @@
+/*
+ * report.css - Shared styling for the example dashboard pages.
+ *
+ * These are generic, self-contained demo pages meant to be shown fullscreen on
+ * a TV or monitor. Replace them with your own dashboards, or point a monitor at
+ * any external URL using "report_url" in the configuration.
+ */
+
+:root {
+    --bg: #0b1120;
+    --panel: #111a2e;
+    --panel-2: #16223b;
+    --border: #22304d;
+    --text: #e6edf7;
+    --muted: #93a4c3;
+    --accent: #3b82f6;
+    --good: #22c55e;
+    --warn: #f59e0b;
+    --bad: #ef4444;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+html, body {
+    height: 100%;
+}
+
+body {
+    background: radial-gradient(1200px 800px at 20% -10%, #16223b 0%, var(--bg) 55%);
+    color: var(--text);
+    font-family: "Segoe UI", system-ui, -apple-system, Arial, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    overflow: hidden;
+}
+
+.dashboard {
+    display: flex;
+    flex-direction: column;
+    height: 100vh;
+    padding: 2.2vh 2.4vw;
+    gap: 2vh;
+}
+
+/* Header */
+.report-header {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    border-bottom: 1px solid var(--border);
+    padding-bottom: 1.4vh;
+}
+
+.report-header h1 {
+    font-size: clamp(22px, 2.6vw, 40px);
+    font-weight: 700;
+    letter-spacing: 0.5px;
+}
+
+.report-header .subtitle {
+    color: var(--muted);
+    font-size: clamp(12px, 1.1vw, 18px);
+    margin-top: 0.4vh;
+}
+
+.report-header .clock {
+    color: var(--muted);
+    font-variant-numeric: tabular-nums;
+    font-size: clamp(14px, 1.3vw, 22px);
+}
+
+/* KPI cards */
+.kpi-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 1.6vw;
+}
+
+.kpi-card {
+    background: linear-gradient(180deg, var(--panel-2), var(--panel));
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 2vh 1.4vw;
+}
+
+.kpi-card .label {
+    color: var(--muted);
+    font-size: clamp(12px, 1vw, 16px);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.kpi-card .value {
+    font-size: clamp(30px, 3.4vw, 56px);
+    font-weight: 700;
+    margin-top: 0.6vh;
+}
+
+.kpi-card .delta {
+    font-size: clamp(12px, 1vw, 16px);
+    margin-top: 0.4vh;
+}
+
+.delta.up { color: var(--good); }
+.delta.down { color: var(--bad); }
+
+/* Panels row */
+.panels {
+    display: grid;
+    grid-template-columns: 1.4fr 1fr;
+    gap: 1.6vw;
+    flex: 1;
+    min-height: 0;
+}
+
+.panel {
+    background: linear-gradient(180deg, var(--panel-2), var(--panel));
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 1.8vh 1.4vw;
+    display: flex;
+    flex-direction: column;
+    min-height: 0;
+}
+
+.panel h2 {
+    font-size: clamp(14px, 1.3vw, 20px);
+    font-weight: 600;
+    color: var(--muted);
+    margin-bottom: 1.2vh;
+}
+
+/* Simple bar chart (pure CSS) */
+.bars {
+    display: flex;
+    align-items: flex-end;
+    gap: 1.1vw;
+    flex: 1;
+    min-height: 0;
+    padding-top: 1vh;
+}
+
+.bar {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.8vh;
+    height: 100%;
+    justify-content: flex-end;
+}
+
+.bar .fill {
+    width: 100%;
+    background: linear-gradient(180deg, var(--accent), #1e40af);
+    border-radius: 8px 8px 0 0;
+    min-height: 4px;
+    transition: height 0.6s ease;
+}
+
+.bar .cap {
+    color: var(--muted);
+    font-size: clamp(10px, 0.9vw, 14px);
+}
+
+/* Data table */
+table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: clamp(12px, 1.05vw, 18px);
+}
+
+thead th {
+    text-align: left;
+    color: var(--muted);
+    font-weight: 600;
+    border-bottom: 1px solid var(--border);
+    padding: 1vh 0.6vw;
+}
+
+tbody td {
+    padding: 1.1vh 0.6vw;
+    border-bottom: 1px solid rgba(34, 48, 77, 0.5);
+}
+
+tbody tr:last-child td {
+    border-bottom: none;
+}
+
+.pill {
+    display: inline-block;
+    padding: 0.3vh 0.8vw;
+    border-radius: 999px;
+    font-size: 0.85em;
+    font-weight: 600;
+}
+
+.pill.ok { background: rgba(34, 197, 94, 0.15); color: var(--good); }
+.pill.warn { background: rgba(245, 158, 11, 0.15); color: var(--warn); }
+.pill.bad { background: rgba(239, 68, 68, 0.15); color: var(--bad); }
+
+/* Status / footer */
+.report-footer {
+    display: flex;
+    justify-content: space-between;
+    color: var(--muted);
+    font-size: clamp(11px, 1vw, 15px);
+    border-top: 1px solid var(--border);
+    padding-top: 1.2vh;
+}
+
+/* "No data" marker used by the validator - hidden by default */
+.no-data {
+    display: none;
+}
+.no-data.visible {
+    display: block;
+    color: var(--warn);
+}

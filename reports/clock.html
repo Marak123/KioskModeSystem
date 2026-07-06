@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<!--
+    clock.html - A minimal, fully self-contained fullscreen clock.
+
+    A handy "always something on screen" kiosk page that needs no external data
+    and no refresh. Styles are inlined so this file works on its own.
+-->
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Clock</title>
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        html, body { height: 100%; }
+        body {
+            background: radial-gradient(1000px 700px at 50% -10%, #16223b 0%, #0b1120 60%);
+            color: #e6edf7;
+            font-family: "Segoe UI", system-ui, -apple-system, Arial, sans-serif;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            height: 100vh;
+            overflow: hidden;
+        }
+        .report-content { text-align: center; }
+        .time {
+            font-size: 18vw;
+            font-weight: 700;
+            letter-spacing: 0.02em;
+            font-variant-numeric: tabular-nums;
+            line-height: 1;
+        }
+        .date {
+            font-size: 4vw;
+            color: #93a4c3;
+            margin-top: 2vh;
+        }
+    </style>
+</head>
+<body>
+    <div class="report-content">
+        <div class="time" id="time">--:--</div>
+        <div class="date" id="date">&mdash;</div>
+    </div>
+
+    <script>
+        function pad(n) { return String(n).padStart(2, "0"); }
+        const DAYS = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"];
+        const MONTHS = ["January", "February", "March", "April", "May", "June",
+                        "July", "August", "September", "October", "November", "December"];
+
+        function tick() {
+            const now = new Date();
+            document.getElementById("time").textContent =
+                pad(now.getHours()) + ":" + pad(now.getMinutes());
+            document.getElementById("date").textContent =
+                DAYS[now.getDay()] + ", " + now.getDate() + " " +
+                MONTHS[now.getMonth()] + " " + now.getFullYear();
+        }
+        tick();
+        setInterval(tick, 1000);
+        document.body.setAttribute("data-report-ready", "true");
+    </script>
+</body>
+</html>

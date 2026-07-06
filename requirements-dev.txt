@@ -1,0 +1,7 @@
+# Development dependencies for KioskMode System
+# Install with: pip install -r requirements-dev.txt
+
+-r requirements.txt
+
+# Testing
+pytest>=8.0

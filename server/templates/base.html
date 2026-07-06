@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}KioskMode Monitor{% endblock %}</title>
+    <link rel="stylesheet" href="/static/css/dashboard.css">
+</head>
+<body>
+    <div class="header">
+        <div class="header-left">
+            <div class="logo">K</div>
+            <h1>KioskMode Monitor</h1>
+        </div>
+        <div class="header-right">
+            <div class="header-meta">
+                <div class="live-dot" id="liveDot"></div>
+                <span id="connectionStatus">Connecting...</span>
+            </div>
+            <div class="header-meta" id="lastUpdate">--</div>
+        </div>
+    </div>
+
+    <nav class="nav-tabs">
+        <a class="nav-tab {% if active == 'overview' %}active{% endif %}" href="/">Overview</a>
+        <a class="nav-tab {% if active == 'errors' %}active{% endif %}" href="/errors">
+            Errors
+            <span class="nav-badge" id="errBadge" style="display:none">0</span>
+        </a>
+        <a class="nav-tab {% if active == 'monitoring' %}active{% endif %}" href="/monitoring">Monitoring</a>
+    </nav>
+
+    {% block content %}{% endblock %}
+
+    <div class="footer">
+        KioskMode Monitor v1.0 &middot; Auto-refresh every 30s + SSE live
+    </div>
+
+    <script src="/static/js/app.js"></script>
+    {% block scripts %}{% endblock %}
+</body>
+</html>

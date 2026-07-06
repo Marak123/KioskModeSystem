@@ -1,0 +1,86 @@
+{% extends "base.html" %}
+
+{% block title %}{{ hostname }} - KioskMode Monitor{% endblock %}
+
+{% block content %}
+<div class="main" data-hostname="{{ hostname }}">
+    <div class="detail-header">
+        <div class="detail-title" id="detailHostname">{{ hostname }}</div>
+        <a href="/" class="btn btn-back">&#8592; Back to overview</a>
+    </div>
+
+    <div class="detail-grid">
+        <div class="detail-card">
+            <div class="detail-card-title">Host information</div>
+            <div class="info-rows" id="detailInfo">
+                <div class="info-row"><span class="info-label">System state</span><span class="info-value" id="info-state">-</span></div>
+                <div class="info-row"><span class="info-label">Uptime</span><span class="info-value" id="info-uptime">-</span></div>
+                <div class="info-row"><span class="info-label">Last seen</span><span class="info-value" id="info-lastseen">-</span></div>
+                <div class="info-row"><span class="info-label">First seen</span><span class="info-value" id="info-firstseen">-</span></div>
+                <div class="info-row"><span class="info-label">KioskMode version</span><span class="info-value" id="info-version">-</span></div>
+                <div class="info-row"><span class="info-label">Internet</span><span class="info-value" id="info-internet">-</span></div>
+            </div>
+        </div>
+        <div class="detail-card">
+            <div class="detail-card-title">System resources</div>
+            <div id="detailMetricsBars">
+                <div class="progress-group">
+                    <span class="progress-label">CPU</span>
+                    <div class="progress-bar"><div class="progress-bar-fill green" id="bar-cpu-fill" style="width:0%"></div></div>
+                    <span class="progress-value" id="bar-cpu-val" style="color:var(--accent-cyan)">0%</span>
+                </div>
+                <div class="progress-group">
+                    <span class="progress-label">RAM</span>
+                    <div class="progress-bar"><div class="progress-bar-fill green" id="bar-ram-fill" style="width:0%"></div></div>
+                    <span class="progress-value" id="bar-ram-val" style="color:var(--accent-purple)">0%</span>
+                </div>
+                <div class="progress-group">
+                    <span class="progress-label">Disk</span>
+                    <div class="progress-bar"><div class="progress-bar-fill green" id="bar-disk-fill" style="width:0%"></div></div>
+                    <span class="progress-value" id="bar-disk-val" style="color:var(--warning)">0%</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="detail-card" style="margin-bottom:14px">
+        <div class="detail-card-title">Applications</div>
+        <div id="detailApps">
+            <span style="color:var(--text-muted); font-size:12px;">Loading...</span>
+        </div>
+    </div>
+
+    <div class="detail-card" style="margin-bottom:14px">
+        <div class="detail-card-title">Metrics (last hour)</div>
+        <div class="chart-container">
+            <div class="chart-bars" id="metricsChart"></div>
+            <div class="chart-legend">
+                <span><span class="chart-legend-dot" style="background:var(--accent-cyan)"></span>CPU</span>
+                <span><span class="chart-legend-dot" style="background:var(--accent-purple)"></span>RAM</span>
+                <span><span class="chart-legend-dot" style="background:var(--warning)"></span>Disk</span>
+            </div>
+        </div>
+    </div>
+
+    <div class="detail-card">
+        <div class="detail-card-title">Recent host errors</div>
+        <div class="table-wrap borderless">
+            <table>
+                <thead>
+                    <tr>
+                        <th style="width:160px">Time</th>
+                        <th style="width:110px">Source</th>
+                        <th style="width:80px">Severity</th>
+                        <th>Message</th>
+                    </tr>
+                </thead>
+                <tbody id="detailErrors"></tbody>
+            </table>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script src="/static/js/host_detail.js"></script>
+{% endblock %}
