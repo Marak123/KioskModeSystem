@@ -61,8 +61,8 @@ $RootPath = (Resolve-Path (Join-Path $PSScriptRoot "..")).Path
 $RunBat = Join-Path $RootPath "run.bat"
 $ConfigEditor = Join-Path $RootPath "tools\ConfigEditor.bat"
 
-$RecoveryService = Join-Path $RootPath "setup\services\recovery_service.ps1"
-$WatchdogService = Join-Path $RootPath "setup\services\watchdog_service.ps1"
+# $RecoveryService = Join-Path $RootPath "setup\services\recovery_service.ps1"
+# $WatchdogService = Join-Path $RootPath "setup\services\watchdog_service.ps1"
 
 # ---------------------------------------------------------
 # CHECK FILES
